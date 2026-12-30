@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-motion>
+<head>
+<link rel="icon" href="../media/logo.webp">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#280508">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta name="description" content="BG.GAME 新年集五福第一期，查看三重好礼的参与条件，和龙哥一起翻福牌、点亮 2027。">
+<title>龙哥贺岁 · 新年开门红｜BG.GAME 新年集五福第一期</title>
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="week1.css">
+<link rel="stylesheet" href="../rewards.css">
+</head>
+<body id="top">
+<a class="skip" href="#game">跳到翻福牌</a>
+<canvas id="lantern-sky" aria-hidden="true"></canvas>
+<header class="head"><div class="brand"><img src="../media/logo.webp" alt="">BG.GAME</div>
+<nav><a href="#gifts">三重好礼</a><a href="#game">翻福牌</a><a href="#rules">活动规则</a><button class="claim">领奖申请</button></nav></header>
+<main class="wrap">
+<section class="hero" data-enter>
+<picture><source media="(max-width:700px)" srcset="../media/mobile.webp"><img src="../media/fest.webp" alt="龙哥手持五张福卡庆贺新年"></picture>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<div class="copy"><div class="eyebrow">新年集五福　第一期 · 龙哥贺岁</div>
+<h1>新年开门红</h1><time>2027 年 1 月 1 日至 7 日（UTC）</time>
+<p>三重好礼共 <strong>600 U</strong></p>
+<div class="heroButton"><a class="btn gold" href="#game">翻福牌，点亮 2027 <span>↓</span></a></div></div>
+</section>
+<section id="gifts">
+<div class="cap"><h2>新年三重礼</h2><a href="#rules">可叠加，统一申请 <span>↘</span></a></div>
+<div class="rewards">
+<article><h3>新年见面礼</h3><div class="value">每人 <b>3 U</b> · 限 100 份</div>
+<p>历史有效用户本周签到满 <strong>3 天</strong>，并完成 1 局 BG.GAME 原创游戏，输赢均可，顺序不限。</p><a href="#eligibility">查看名额规则 <span>→</span></a></article>
+<article><h3>龙哥迎新挑战</h3><div class="value">平分 <b>200 U</b></div>
+<p>新老用户本周签到满 <strong>5 天</strong>，并在下方免费翻牌通关 1 次。请保留通关截图。</p><a href="#game">去翻福牌 <span>→</span></a></article>
+<article><h3>老友回归礼</h3><div class="value">平分 <b>100 U</b></div>
+<p>历史有效用户在 2026 年 12 月 18 日至 31 日未登录，本周回来签到满 <strong>3 天</strong> 即可。</p><a href="#eligibility">查看回归条件 <span>→</span></a></article>
+</div>
+<p class="brief">历史有效用户需在 2027 年 1 月 1 日前注册，且在此前已有真实充值和游戏记录。签到按 UTC 自然日统计，每天只计一次，无需连续。</p>
+</section>
+<section id="game" data-state="idle" aria-labelledby="gameTitle">
+<div class="layout">
+<div class="intro">
+<div class="eyebrow">龙哥迎新挑战</div>
+<h2 id="gameTitle">翻福牌，点亮 2027</h2>
+<div class="targets" aria-label="依次点亮 2、0、2、7"><b>2</b><b>0</b><b>2</b><b>7</b></div>
+<div id="hint" role="status">先记牌 4 秒，8 次内依次翻出 2、0、2、7。</div>
+<div class="controls"><button class="btn gold" id="start">开始记牌</button><button id="help">玩法说明</button></div>
+<button id="history" hidden>查看通关记录 →</button>
+</div>
+<div class="grid">
+<div class="status"><span id="found">已点亮 0 / 4</span><span id="moves">剩余 8 次</span></div>
+<div class="meter"><i></i></div>
+<div id="board" role="group" aria-label="八张福牌"></div>
+<div class="bonus"><button id="assist" disabled><span class="portrait"></span>龙哥指路 <b>× 1</b></button><span id="combo">每局免费提示一次</span></div>
+</div>
+</div>
+<div class="guide"><p><b>01　记牌</b>用 4 秒看清 8 张牌，记住数字的位置。</p><p><b>02　点灯</b>8 次内翻出 2、0、2、7。翻错会盖回，已亮的灯保留。</p><p><b>03　留图</b>点亮四盏灯后，保存通关截图，交给客服。</p></div>
+</section>
+<section id="rules">
+<div class="cap"><h2>活动规则与领奖</h2><span>时间均以 UTC 为准</span></div>
+<div class="application"><div><h3>三项奖励可叠加，本期只需提交一次</h3>
+<p>1 月 1 日至 7 日完成任务，最迟于 <strong>2027 年 1 月 8 日 23:59</strong> 将申请私信发给官方客服。1 月 8 日仅接受申请，当天完成的任务不计入本期。</p></div>
+<button class="claim btn gold" id="apply">生成领奖申请</button></div>
+<details id="eligibility" open><summary>怎么认定资格和见面礼名额？</summary>
+<p>三项独立核验。见面礼以第 3 次有效签到和本周首局原创游戏中较晚的完成时间排序。按时提交并通过审核的前 100 人可领取。达标时间相同时，以客服收到完整申请的先后顺序为准。</p>
+<p>回归礼还需核对 2026 年 12 月 18 日至 31 日的登录记录。迎新挑战需同时满足签到 5 天和翻牌通关两项条件，先后顺序不限。</p></details>
+<details open><summary>奖励如何分配和发放？</summary>
+<p>本期三项奖励按价值比例发放，<strong>70% ANTFUN + 30% BGLD</strong>。页面中的 U 表示奖励价值。迎新挑战和回归礼按各自审核通过的人数分别平分，无人达标的奖池不发放。</p></details>
+<details open id="verification"><summary>参与资格与防刷规则</summary><p>每位实际用户仅限使用一个账号参与，按游戏钱包地址登记。每种福卡及每项奖励限领一次，符合条件的不同奖励可叠加。禁止多账号重复申领、自邀、虚假邀请、冒领及伪造或盗用凭证。</p><p>同一 IP 下出现多个参与账号时，平台将结合账号、钱包地址、邀请关系和活动记录复核。仅凭共用 IP 不判定违规。复核期间暂缓发放相关奖励。经核实违规的记录不计入活动进度、名额排序、分奖或抽奖，相关奖励不予发放。最终资格及奖励以平台实际核验结果为准。</p></details>
+<details><summary>怎样计入集五福的周活动进度？</summary>
+<p>任一项经客服确认达标，即记为第 1 期完成。见面礼名额用完后，符合条件仍可计入进度。同一期任意两项任务经客服核验达标，即可申请万能福（整个活动每人限领一张），周活动进度仍只记 1 期。翻牌点灯只用于本周挑战，不增加全站点亮人数。</p></details>
+<details><summary>要提交哪些资料？如何核验？</summary>
+<p>勾选已达标的项目，复制申请，补上游戏钱包地址后私信官方客服。申请迎新挑战时须另附本期通关截图。客服核对签到、历史资格和游戏记录，并回复登记结果。请保留回执。</p>
+<p>截图仅作辅助核验。本页无法读取账户数据或自动登记。</p></details>
+</section>
+</main>
+<footer>
+  <div class="foot">
+    <a class="logo" href="#top"><img src="../media/logo.webp" alt="" width="36" height="43"><b>BG<span>.</span>GAME</b></a>
+    <div class="footgrid">
+      <div>
+        <p >BG.GAME · 玩有所乐，玩有所得。</p>
+        <p lang="en">Play for Fun, Play for Value.</p>
+      </div>
+      <div class="footlinks" role="navigation" aria-labelledby="activity-heading">
+        <b id="activity-heading" >BG.GAME 新年活动</b>
+        <a href="../index.html#cards" >福卡图鉴</a>
+        <a href="../index.html#weeks" >新年周活动</a><a href="../index.html#how" >领卡流程</a>
+        <a href="../index.html#faq" >常见问题</a>
+      </div>
+      <div class="footlinks" id="community" role="navigation" aria-labelledby="social-heading">
+        <b id="social-heading" >社交媒体</b>
+        <div class="footer-social-links">
+        <a href="https://t.me/bitgold2026" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 4.1 18.7 20c-.2 1.1-.8 1.4-1.8.9l-5.1-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.2 9.4-8.5c.4-.4-.1-.5-.6-.2L5.9 13.5l-5-1.6c-1.1-.3-1.1-1 .2-1.5l19.5-7.5c.9-.4 1.5.2 1.2 1.2Z"/></svg></a>
+        <a href="https://x.com/bgldant?s=11" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M17.9 2h3.1l-6.8 7.8L22.2 22h-6.3l-5-7.5L4.3 22H1.2l7.3-8.4L.8 2h6.5l4.5 6.8L17.9 2Zm-1.1 18h1.7L6.4 3.9H4.6L16.8 20Z"/></svg></a>
+        <a href="https://discord.com/" aria-label="Discord 首页" title="Discord 首页" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M19.8 4.8a19 19 0 0 0-4.6-1.4l-.6 1.2a16 16 0 0 0-5.2 0l-.6-1.2a19 19 0 0 0-4.6 1.4C1.3 9 .5 13 .9 17a19 19 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.8-.9l.4-.3c3.6 1.7 7.6 1.7 11.2 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a19 19 0 0 0 5.7-2.9c.5-4.6-.9-8.5-3.3-12.2ZM8.6 14.6c-1.1 0-2-1-2-2.1s.9-2.1 2-2.1 2 1 2 2.1-.9 2.1-2 2.1Zm6.8 0c-1.1 0-2-1-2-2.1s.9-2.1 2-2.1 2 1 2 2.1-.9 2.1-2 2.1Z"/></svg></a>
+        <a href="https://www.youtube.com/" aria-label="YouTube 首页" title="YouTube 首页" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M23 6.1a3.1 3.1 0 0 0-2.2-2.2C18.8 3.4 12 3.4 12 3.4s-6.8 0-8.8.5A3.1 3.1 0 0 0 1 6.1 33.3 33.3 0 0 0 .5 12c0 2 .2 4 .5 5.9a3.1 3.1 0 0 0 2.2 2.2c2 .5 8.8.5 8.8.5s6.8 0 8.8-.5a3.1 3.1 0 0 0 2.2-2.2c.4-1.9.5-3.9.5-5.9s-.1-4-.5-5.9ZM9.8 15.8V8.2l6.3 3.8-6.3 3.8Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2027 BG.GAME</div>
+  </div>
+</footer>
+<dialog id="how" aria-labelledby="howTitle"><div class="flow"><h2 id="howTitle">翻福牌怎么玩？</h2><button data-close>关闭</button></div>
+<ol><li>点击开始，所有牌翻开 4 秒。盖牌后位置不变，选牌没有倒计时。</li>
+<li>依次翻出 2 → 0 → 2 → 7。两张 2 都能先选，同一张不能用两次。每翻一次消耗一次机会。</li>
+<li>翻对就点亮一盏灯，翻错的牌会盖回，已点亮的灯会保留。每局可请龙哥指一次正确位置，不消耗翻牌次数。</li>
+<li>8 次内集齐即通关。没过关可以免费重试，每次重新洗牌。连对和拆祝福红包只增加趣味，不影响资格或奖励。</li></ol>
+<p>通关后请保存截图。本周还需签到满 5 天，再将申请和截图一起发给客服。</p><button data-close class="btn gold">知道了</button></dialog>
+<dialog id="result" aria-labelledby="resultTitle">
+<div class="flow"><span>BG.GAME　·　龙哥迎新挑战</span><button data-close>关闭</button></div>
+<div id="done"><h2 id="resultTitle">2027 已点亮</h2><p id="score"></p>
+<div id="finalBoard" aria-label="通关牌面"></div>
+<p id="stamp"></p><p id="valid"></p></div>
+<div class="fortuneBox"><button id="openPacket"><img src="../media/packet.webp" alt=""><span>拆开龙哥的祝福红包<small>内含祝福签，点亮红包另在群内发放</small></span><b>拆</b></button>
+<div id="fortune" hidden><b></b><p></p></div></div>
+<p id="saveText"></p>
+<div class="flow"><button class="btn gold claim">生成领奖申请</button><button data-close>返回牌桌</button></div></dialog>
+<dialog id="request" aria-labelledby="applyTitle"><div class="flow"><h2 id="applyTitle">第一期 · 领奖申请</h2><button id="close" data-close>关闭</button></div>
+<p id="claimWindow" role="status" style="color:#ffda91;font-weight:700"></p>
+<p>勾选已达标的项目，复制申请并补上游戏钱包地址，于 1 月 8 日 23:59（UTC）前私信官方客服。请保留客服回执。同一期两项及以上任务达标可同时申请万能福，由客服核验。</p>
+<label><input type="checkbox" value="新年见面礼">新年见面礼</label><label><input type="checkbox" id="challenge" value="龙哥迎新挑战">龙哥迎新挑战</label><label><input type="checkbox" value="老友回归礼">老友回归礼</label>
+<p>同一人仅限一个账号。多账号共用 IP 时需复核，奖励以平台实际核验结果为准。</p>
+<p id="attachment" hidden>请另附通关截图。还需本周签到满 5 天，客服核验后才计入。</p>
+<textarea rows="5" readonly aria-label="申请内容" placeholder="勾选项目后生成领奖申请"></textarea><div class="flow"><button class="btn gold" id="copy">复制申请</button><a href="https://bitgoldmarket.com/" target="_blank" rel="noopener noreferrer">前往官网 ↗</a></div><p id="copied" role="status"></p></dialog>
+<script type="module" src="../assets/motion/motion.js"></script>
+<script src="../festival.js"></script>
+<script src="week1.js"></script>
+</body></html>

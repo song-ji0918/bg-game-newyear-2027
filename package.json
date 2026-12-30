@@ -1,0 +1,1 @@
+{"name":"bg-game-newyear-2027","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22.13.0"},"scripts":{"start":"node server.mjs","build":"node source/scripts/build-event.cjs .","test":"node --test tests/lantern.test.mjs","configure":"node source/scripts/assist-config.mjs ."}}

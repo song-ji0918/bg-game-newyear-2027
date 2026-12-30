@@ -1,0 +1,48 @@
+/* Shared by the festival and the first weekly event. */
+:root{--reward-face:"Arial Black","Avenir Next",system-ui,sans-serif}
+#prize,.hero .copy p:has(>strong){
+  display:flex;align-items:center;justify-content:center;gap:.48em;
+  color:#ffebbc;font-weight:800;line-height:1.25;
+}
+#prize{font-size:clamp(18px,1.75vw,32px)}
+#prize b,.hero .copy p strong,.rewards .value b{
+  display:inline-block;margin:0;white-space:nowrap;vertical-align:middle;
+  font:950 clamp(44px,4.65vw,90px)/1.12 var(--reward-face);
+  font-variant-numeric:lining-nums;letter-spacing:-.046em;word-spacing:-.12em;
+  color:#ffdc78;text-shadow:none;transform:skewX(-7deg);
+  padding-inline:.06em .1em;
+  filter:drop-shadow(0 .032em 0 #b84909) drop-shadow(0 .033em 0 #7e1b05) drop-shadow(0 .06em .14em #630000);
+}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+  #prize b,.hero .copy p strong,.rewards .value b{
+    background:linear-gradient(112deg,transparent 22%,#fffde490 29%,transparent 38%),
+      linear-gradient(180deg,#fff9d4 14%,#ffe794 36%,#ffd064 52%,#ffab26 73%,#ffec8a 88%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    -webkit-text-stroke:.012em #fff1a7;
+  }
+}
+#prize b{letter-spacing:.025em;word-spacing:0}
+.hero .copy p strong{font-size:clamp(39px,4.1vw,60px)}
+.rewards .value b{font-size:clamp(30px,2.6vw,42px);line-height:1.25}
+.metric:not(:first-child) strong,.rewardValue,.math strong{
+  font-family:var(--reward-face);font-weight:900;letter-spacing:-.025em;
+  color:#ffdb80;white-space:nowrap;font-variant-numeric:lining-nums;
+}
+.metric:not(:first-child) strong{font-size:clamp(19px,1.82vw,32px)}
+.rewardValue{font-size:1.06em}
+#rainIntro .rewardValue,#weekPrizes .rewardValue{font-size:1.27em;color:#ffe18d}
+@media(max-width:1100px){
+  .metric:not(:first-child) strong{font-size:clamp(15px,1.95vw,20px)}
+  html:lang(en) #prize b{font-size:clamp(35px,4.25vw,44px)}
+}
+@media(max-width:700px){
+  #prize{font-size:clamp(16px,4.4vw,22px)}
+  #prize b{font-size:clamp(38px,11.6vw,57px)}
+  html:lang(en) #prize b{font-size:clamp(31px,9.5vw,48px)}
+  .hero .copy p strong{font-size:clamp(32px,9.7vw,48px)}
+  .metric:not(:first-child) strong{font-size:clamp(16px,4.55vw,21px)}
+  .rewards .value b{font-size:30px}
+}
+@media(forced-colors:active){
+  #prize b,.hero .copy p strong,.rewards .value b{color:CanvasText;-webkit-text-stroke:0;filter:none}
+}

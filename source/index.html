@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-motion data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BG.GAME 2027 新年集五福</title>
+<meta name="description" content="查看 BG.GAME 新年福卡图鉴、五福领取条件、万能福补位方式与客服登记流程。">
+<meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta property="og:title" content="BG.GAME 2027 新年集五福"><meta property="og:type" content="website">
+<meta property="og:description" content="龙哥的新年福卡图鉴与活动规则"><meta property="og:image" content="media/fest.webp">
+<meta name="theme-color" content="#230709">
+<link rel="icon" href="media/logo.webp">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/motion/motion.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="stylesheet" href="rewards.css">
+</head>
+<body id="top">
+<canvas id="lantern-sky" aria-hidden="true"></canvas>
+<a class="skip" href="#cards" data-t="cards">福卡图鉴</a>
+<header><div class="wrap head">
+<a href="#top" class="logo"><img src="media/logo.webp" alt="" width="34" height="41">BG<span>.</span>GAME</a>
+<nav><a href="#cards" data-t="cards"></a><a href="#weeks" data-t="weeks"></a><a href="#how" data-t="how"></a><button data-open="rules" data-t="rules"></button><a href="#faq" data-t="faq"></a></nav>
+<div class="tools">
+<button id="music" hidden aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="17" cy="15" rx="3" ry="2.6"/><path class="slash" d="M2 2l20 20"/></svg></button>
+<a class="login" data-site data-t="login"></a><a class="btn gold small" data-site data-t="register"></a>
+<div class="languages"><button id="lang" aria-label="语言 / Language" aria-expanded="false" aria-controls="choices"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M3 12h18"/></svg><svg class="down" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></button>
+<div id="choices" hidden><button data-lang="zh-CN">简体中文</button><button data-lang="zh-Hant">繁體中文</button><button data-lang="en">English</button><button data-lang="ko">한국어</button></div></div>
+</div></div></header>
+<main>
+<section class="hero hero--photo" data-enter="rise" aria-labelledby="title" data-calm="left" data-box="none">
+<picture><source media="(max-width:700px)" srcset="media/mobile.webp"><img src="media/fest.webp" fetchpriority="high" alt="" width="2020" height="778"></picture>
+<canvas aria-hidden="true" id="sparks"></canvas>
+<div class="wrap intro">
+<div class="copy">
+<div class="tag"><i></i><span id="season"></span><i></i></div>
+<h1 id="title"><img id="brush" src="media/title.webp" alt="新年集五福" width="1400" height="467"><span id="otherTitle" hidden></span></h1>
+<div id="prize"></div>
+<p class="date"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg><span id="period"></span></p>
+<div class="hero-countdown">
+<svg aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="25" r="17"/><path d="M24 15v10l7 4M19 4h10M24 4v4m12 4 3-3"/></svg>
+<div><small id="phase"></small><strong id="time"></strong></div>
+</div>
+<div class="actions"><a class="btn gold" href="#cards"><span data-t="see"></span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a><button class="btn outline" data-open="rules" data-t="rules"></button></div>
+</div></div>
+</section>
+<div class="wrap band" id="rewards">
+<div class="metric"><svg viewBox="0 0 48 48"><path d="M5 18c12 6 26 6 38 0l-7 16q-1 4-5 4H17q-4 0-5-4Zm0 0 5-6c3 2 5 2 6 2m27 4-5-6-6 2M14 21a10 10 0 0 1 20 0"/><path d="m24 26 4 4-4 4-4-4Z"/></svg><div><small data-t="split"></small><strong id="pool"></strong></div></div>
+<div class="metric"><svg viewBox="0 0 48 48"><rect x="5" y="17" width="38" height="8" rx="2"/><path d="M9 25v15h30V25M24 17v23M24 17C9 17 10 6 15 6s9 11 9 11c15 0 14-11 9-11s-9 11-9 11Z"/></svg><div><small data-t="extra"></small><strong id="bonus"></strong></div></div>
+<div class="metric"><svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="33" rx="6"/><path d="M16 5v9M32 5v9M7 19h34m-24 11 5 5 10-10"/></svg><div><small data-t="weeklyLabel"></small><strong id="weeklyPool"></strong></div></div>
+<div class="metric"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="5"/><path d="M9 14q15 12 30 0M24 24l5 5-5 5-5-5Z"/></svg><div><small data-t="rainLabel"></small><strong id="rainPool"></strong></div></div>
+</div>
+<div class="wrap wayfinding">
+<a href="#light2027" data-t="lightTitle"></a>
+<a href="#weeks" id="weekLink"></a>
+<button data-open="prizes" data-t="calc"></button>
+<button data-open="progress" data-t="check"></button>
+</div>
+<section class="wrap lanternFest" id="light2027" aria-labelledby="lightTitle">
+ <div class="lampHeading">
+  <h2 id="lightTitle" data-t="lightTitle"></h2>
+  <button class="textlink" id="lightRules" data-t="lightHow"></button>
+ </div>
+ <p id="rainIntro"></p>
+ <div class="lightStage">
+  <button id="yearLights" type="button"><img src="media/lantern-year.webp" alt=""></button>
+  <canvas id="constellation" aria-hidden="true"></canvas>
+  <div id="rainLevels"></div>
+  <div class="lampControls">
+   <div id="lampBar" role="progressbar" aria-valuemin="0" aria-labelledby="lightTitle"><span data-t="globalLights"></span> <strong id="lampCount"></strong> <span id="lampGoal"></span></div>
+   <p id="lampBreakdown"></p>
+   <button class="btn gold" id="oneLamp"></button>
+   <p id="nextLamp" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="lampNote"><span id="lampCaption"></span><button class="textlink" id="rainDemo"></button></div>
+ <img id="packetArt" src="media/packet.webp" alt="" hidden>
+</section>
+
+<section class="wrap deck" id="cards">
+<div class="sectionHeading"><h2 data-t="cards"></h2><button class="textlink" data-open="apply"><span data-t="apply"></span><span aria-hidden="true"> →</span></button></div>
+<p data-t="guide"></p>
+<div id="row"></div>
+<div id="special"></div>
+</section>
+<section class="wrap" id="weeks">
+<div class="sectionHeading"><h2 data-t="weeks"></h2><button class="textlink" data-open="progress" data-t="check"></button></div>
+<p data-t="weeklyIntro"></p>
+<p id="weekPrizes"></p>
+<div id="rounds" data-week-one="previews/week1.html"></div>
+<p class="deadline" data-t="weeklyNote"></p>
+<div class="auditNote"><span data-t="notice"></span> <button data-open="policy" data-t="readPolicy"></button></div>
+</section>
+<section id="how" data-moment="word-highlight">
+<div class="wrap">
+<h2 data-t="how"></h2>
+<ol id="steps"></ol>
+<div class="auditNote"><span data-t="notice"></span> <button data-open="policy" data-t="readPolicy"></button></div>
+<div class="bottomActions"><button class="btn gold" data-open="apply" data-t="generate"></button><a class="btn outline" data-site data-t="visit"></a></div>
+</div></section>
+<section class="wrap" id="faq"><h2 data-t="faq"></h2><div id="questions"></div></section>
+</main>
+<footer>
+  <div class="foot">
+    <a class="logo" href="#top"><img src="media/logo.webp" alt="" width="36" height="43"><b>BG<span>.</span>GAME</b></a>
+    <div class="footgrid">
+      <div>
+        <p data-t="motto"></p>
+        <p lang="en">Play for Fun, Play for Value.</p>
+      </div>
+      <div class="footlinks" role="navigation" aria-labelledby="activity-heading">
+        <b id="activity-heading" data-t="activity"></b>
+        <a href="#cards" data-t="cards"></a>
+        <a href="#weeks" data-t="weeks"></a><a href="#how" data-t="how"></a>
+        <a href="#faq" data-t="faq"></a>
+      </div>
+      <div class="footlinks" id="community" role="navigation" aria-labelledby="social-heading">
+        <b id="social-heading" data-t="social"></b>
+        <div class="footer-social-links">
+        <a href="https://t.me/bitgold2026" aria-label="Telegram" title="Telegram" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 4.1 18.7 20c-.2 1.1-.8 1.4-1.8.9l-5.1-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.2 9.4-8.5c.4-.4-.1-.5-.6-.2L5.9 13.5l-5-1.6c-1.1-.3-1.1-1 .2-1.5l19.5-7.5c.9-.4 1.5.2 1.2 1.2Z"/></svg></a>
+        <a href="https://x.com/bgldant?s=11" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M17.9 2h3.1l-6.8 7.8L22.2 22h-6.3l-5-7.5L4.3 22H1.2l7.3-8.4L.8 2h6.5l4.5 6.8L17.9 2Zm-1.1 18h1.7L6.4 3.9H4.6L16.8 20Z"/></svg></a>
+        <a href="https://discord.com/" aria-label="Discord 首页" title="Discord 首页" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M19.8 4.8a19 19 0 0 0-4.6-1.4l-.6 1.2a16 16 0 0 0-5.2 0l-.6-1.2a19 19 0 0 0-4.6 1.4C1.3 9 .5 13 .9 17a19 19 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.8-.9l.4-.3c3.6 1.7 7.6 1.7 11.2 0l.4.3a12 12 0 0 1-1.8.9l1.2 2a19 19 0 0 0 5.7-2.9c.5-4.6-.9-8.5-3.3-12.2ZM8.6 14.6c-1.1 0-2-1-2-2.1s.9-2.1 2-2.1 2 1 2 2.1-.9 2.1-2 2.1Zm6.8 0c-1.1 0-2-1-2-2.1s.9-2.1 2-2.1 2 1 2 2.1-.9 2.1-2 2.1Z"/></svg></a>
+        <a href="https://www.youtube.com/" aria-label="YouTube 首页" title="YouTube 首页" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M23 6.1a3.1 3.1 0 0 0-2.2-2.2C18.8 3.4 12 3.4 12 3.4s-6.8 0-8.8.5A3.1 3.1 0 0 0 1 6.1 33.3 33.3 0 0 0 .5 12c0 2 .2 4 .5 5.9a3.1 3.1 0 0 0 2.2 2.2c2 .5 8.8.5 8.8.5s6.8 0 8.8-.5a3.1 3.1 0 0 0 2.2-2.2c.4-1.9.5-3.9.5-5.9s-.1-4-.5-5.9ZM9.8 15.8V8.2l6.3 3.8-6.3 3.8Z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2027 BG.GAME</div>
+  </div>
+</footer>
+<dialog aria-labelledby="dialogTitle"><button class="close" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="modal"></div></dialog>
+<script src="event.js"></script><script src="locales.js"></script><script src="light-plan.js"></script><script src="lantern-clock.js"></script><script src="lights-data.js"></script><script src="lights.js"></script><script src="app.js"></script><script src="festival.js"></script><script src="entrance.js"></script>
+</body></html>
