@@ -1,7 +1,7 @@
 // node scripts/build-event.cjs OUTPUT_DIR
 const fs = require('node:fs');
 const path = require('node:path');
-const {execFileSync} = require('node:child_process');
+const { zipSync } = require('fflate');
 if (!process.argv[2]) throw Error('Pass an output directory');
 const out = path.resolve(process.argv[2]);
 const root = path.resolve(__dirname, '..');
@@ -38,5 +38,9 @@ for(const f of files){
   else fs.copyFileSync(path.join(root,f),dest);
 }
 fs.writeFileSync(path.join(stage,'week1.html'),week.replaceAll('../index.html#','index.html#'));
-const zip = execFileSync('zip',['-q','-',...files,'week1.html'],{cwd:stage,maxBuffer:32*1024*1024});
+// Use the release allowlist and keep ZIP paths slash-separated on Windows.
+const entries = Object.fromEntries([...files, 'week1.html'].map(name => [
+  name, fs.readFileSync(path.join(stage, name))
+]));
+const zip = zipSync(entries);
 fs.writeFileSync(path.join(out,'新年集五福-部署包.zip'),zip);
