@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const stage = path.join(out, 'web');
 const home = 'BG.GAME 新年集五福.html';
 const first = '第一期·龙哥贺岁.html';
-const files = ['index.html','style.css','rewards.css','assets/motion/motion.css','app.js','entrance.js','event.js','festival.js','locales.js','lights.js','lights-data.js','light-plan.js','lantern-clock.js',
+const files = ['index.html','style.css','rewards.css','assets/motion/motion.css','app.js','entrance.js','event.js','festival.js','locales.js','lights.js','supabase-config.js','lantern-client.js',
  ...fs.readdirSync(path.join(root,'media')).filter(f=>f.endsWith('.webp')).map(f=>'media/'+f)];
 const read = f => fs.readFileSync(path.resolve(root,f),'utf8');
 const image = f => 'data:image/webp;base64,'+fs.readFileSync(path.join(root,'media',f)).toString('base64');
@@ -18,8 +18,9 @@ function inline(file) {
     .replace(/<link rel="stylesheet" href="(.*?)">/g,(_,src)=>'<style>'+asset(src)+'</style>')
     .replace(/(?:\.\.\/)?media\/([a-z-]+\.webp)/g,(_,name)=>image(name))
     .replace(/<script( type="module")? src="([^"]+)"><\/script>/g,(_,type,src)=>{
-      let js=asset(src);
-      if (src==='app.js') {
+      const scriptPath=src.split('?')[0];
+      let js=asset(scriptPath);
+      if (scriptPath==='app.js') {
         const cards = Array.from({length:7},(_,i)=>image('card'+i+'.webp'));
         js='const cardFiles='+JSON.stringify(cards)+';\n'+js.replaceAll("media/card'+i+'.webp","'+cardFiles[i]+'");
       }
@@ -37,4 +38,5 @@ for(const f of files){
   else fs.copyFileSync(path.join(root,f),dest);
 }
 fs.writeFileSync(path.join(stage,'week1.html'),week.replaceAll('../index.html#','index.html#'));
-execFileSync('zip',['-q',path.join(out,'新年集五福-部署包.zip'),...files,'week1.html'],{cwd:stage});
+const zip = execFileSync('zip',['-q','-',...files,'week1.html'],{cwd:stage,maxBuffer:32*1024*1024});
+fs.writeFileSync(path.join(out,'新年集五福-部署包.zip'),zip);

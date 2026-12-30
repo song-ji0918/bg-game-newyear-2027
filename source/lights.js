@@ -3,13 +3,13 @@
 const locales={
   "zh-CN": {
     "lightTitle": "点亮 2027",
-    "globalLights": "点亮总进度",
+    "globalLights": "红包解锁进度",
     "lightHow": "点亮规则",
     "unit": "盏",
     "once": "点亮我的灯",
     "mine": "查看凭证 · 申请进群",
     "full": "灯火已满",
-    "next": "再点亮 {n} 盏，开启第 {i} 场红包雨",
+    "next": "距第 {i} 场红包雨还差 {n} 盏",
     "finish": "五场红包雨已全部解锁",
     "demoRain": "红包雨",
     "rain": "红包雨",
@@ -17,7 +17,6 @@ const locales={
     "unlock": "已解锁",
     "locked": "待解锁",
     "rainTip": "每人限点亮一次。点亮后私信官网客服，核验后加入红包群。",
-    "daily": "活动期间，系统按预设节奏不定时点灯，与网页记录的玩家点灯合并计入进度。每次自动点亮 {step} 盏，累计上限为 2,027 盏。",
     "how": "每人限点亮一次。网页按浏览器凭证去重记录点亮次数，客服另行核验账号和入群资格；每位实际用户限参与一次。",
     "manual": "请复制下方申请，补上游戏钱包地址，在活动结束前私信官网客服。核验通过后，客服会邀请你加入红包群。",
     "sample": "此凭证不计入活动进度。",
@@ -38,13 +37,13 @@ const locales={
   },
   "zh-Hant": {
     "lightTitle": "點亮 2027",
-    "globalLights": "點亮總進度",
+    "globalLights": "紅包解鎖進度",
     "lightHow": "點亮規則",
     "unit": "盞",
     "once": "點亮我的燈",
     "mine": "查看憑證 · 申請進群",
     "full": "燈火已滿",
-    "next": "再點亮 {n} 盞，開啟第 {i} 場紅包雨",
+    "next": "距第 {i} 場紅包雨還差 {n} 盞",
     "finish": "五場紅包雨已全部解鎖",
     "demoRain": "紅包雨",
     "rain": "紅包雨",
@@ -52,7 +51,6 @@ const locales={
     "unlock": "已解鎖",
     "locked": "待解鎖",
     "rainTip": "每人限點亮一次。點亮後私訊官網客服，核驗後加入紅包群。",
-    "daily": "活動期間，系統按預設節奏不定時點燈，與網頁記錄的玩家點燈合併計入進度。每次自動點亮 {step} 盞，累計上限為 2,027 盞。",
     "how": "每人限點亮一次。網頁按瀏覽器憑證去重記錄點亮次數，客服另行核驗帳號及入群資格；每位實際用戶限參與一次。",
     "manual": "請複製下方申請，補上遊戲錢包地址，在活動結束前私訊官網客服。核驗通過後，客服會邀請你加入紅包群。",
     "sample": "此憑證不計入活動進度。",
@@ -73,7 +71,7 @@ const locales={
   },
   "en": {
     "lightTitle": "Light up 2027",
-    "globalLights": "Lanterns lit",
+    "globalLights": "Red packet progress",
     "lightHow": "How it works",
     "unit": "",
     "once": "Light my lantern",
@@ -87,7 +85,6 @@ const locales={
     "unlock": "Open",
     "locked": "Locked",
     "rainTip": "Light up once per person. Message support on the official site for a group invite after verification.",
-    "daily": "Progress combines recorded player lights with automatic lighting at irregular intervals on a preset schedule. Each automatic update adds {step}, up to 2,027 in total.",
     "how": "One light per person. The page counts each browser receipt once. Support separately verifies account and group eligibility; one participation per person.",
     "manual": "Copy this request, add your game wallet address and message support on the official site before the event ends. Support will invite you to the red packet group after verification.",
     "sample": "This receipt does not count toward event progress.",
@@ -108,7 +105,7 @@ const locales={
   },
   "ko": {
     "lightTitle": "2027 불 밝히기",
-    "globalLights": "함께 밝힌 등불",
+    "globalLights": "홍바오 달성도",
     "lightHow": "참여 방법",
     "unit": "개",
     "once": "등불 밝히기",
@@ -122,7 +119,6 @@ const locales={
     "unlock": "달성",
     "locked": "미달성",
     "rainTip": "1인 1회 점등 후 공식 사이트 고객센터에 개인 메시지를 보내세요. 확인 후 홍바오 채팅방에 초대됩니다.",
-    "daily": "진행 상황에는 승인된 참여와 사전 일정에 따라 불규칙한 간격으로 자동으로 켜진 등불이 포함됩니다. 자동 점등은 한 번에 {step}개이며 최대 2,027개입니다.",
     "how": "1인 1회 점등할 수 있습니다. 페이지는 브라우저 증빙별로 한 번만 집계합니다. 고객센터에서 계정 및 그룹 참여 자격을 별도로 확인합니다.",
     "manual": "아래 신청 내용을 복사하고 게임 지갑 주소를 추가한 뒤 이벤트 종료 전에 공식 사이트 고객센터에 개인 메시지를 보내세요. 확인 후 홍바오 채팅방에 초대됩니다.",
     "sample": "이 내역은 참여에 반영되지 않습니다.",
@@ -284,46 +280,42 @@ function starMap(reduced){
 
 window.setupLights=({start,end,cfg,dialog,open,message,fill,getWords})=>{
  const {targets}=cfg.lights,goal=targets.at(-1);
- let schedule;
- try{schedule=window.lanternClock(window.lightPlan,start,end,goal)}
- catch(err){console.error(err);schedule={at:()=>0,timeline:[]}}
- const liveApi=!cfg.preview&&cfg.lights.api;
- const key='bg-light-'+cfg.start+(cfg.preview?'-demo':liveApi?'-global':'-live');
+ const api=window.bgLights;
+ const key='bg-light-'+cfg.start+'-supabase';
  const safeRead=name=>{try{return localStorage.getItem(name)}catch{return null}};
  const save=(name,v)=>{try{localStorage.setItem(name,v);return true}catch{return false}};
- const loadId=()=>{const id=safeRead(key);return /^[A-F0-9]{12}$/.test(id)?id:''};
- let id=liveApi?'':loadId(),stored=true,current=-1,phase='',domLang='',timer,layer,mark=0;
- let online=!liveApi,pending=false,syncing=false,clockOffset=0,officialFromServer=0,apiError=false,requestId=loadId();
- let siteCount=liveApi?0:Math.min(goal,Math.max(0,Math.trunc(Number(window.lightUpdate?.confirmed)||0)));
+ let id='',stored=true,current=-1,phase='',domLang='',timer,layer,mark=0;
+ let online=false,pending=false,syncing=false,clockOffset=0,apiError=!api?.ready,progress=0;
  const year=$('#yearLights'),button=$('#oneLamp');
  const reduced=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||$('#motion')?.getAttribute('aria-pressed')==='true';
  const map=starMap(reduced);
  function apiText(){
   return ({
-   'zh-CN':{loading:'正在连接全站统计…',error:'统计暂不可用，请稍后重试。',sending:'正在点亮…',players:'玩家点亮',times:'次',assist:'官方助力',lights:'盏'},
-   'zh-Hant':{loading:'正在連接全站統計…',error:'統計暫不可用，請稍後重試。',sending:'正在點亮…',players:'玩家點亮',times:'次',assist:'官方助力',lights:'盞'},
-   en:{loading:'Connecting to global count…',error:'Count temporarily unavailable. Please retry.',sending:'Lighting…',players:'Player lights',times:'',assist:'Official support',lights:''},
-   ko:{loading:'전체 점등 통계 연결 중…',error:'통계를 불러올 수 없습니다. 잠시 후 다시 시도하세요.',sending:'점등 중…',players:'참가자 점등',times:'회',assist:'공식 지원',lights:'개'}
+   'zh-CN':{loading:'正在连接全站统计…',error:'统计暂不可用，请稍后重试。',sending:'正在点亮…'},
+   'zh-Hant':{loading:'正在連接全站統計…',error:'統計暫不可用，請稍後重試。',sending:'正在點亮…'},
+   en:{loading:'Connecting to global count…',error:'Count temporarily unavailable. Please retry.',sending:'Lighting…'},
+   ko:{loading:'전체 점등 통계 연결 중…',error:'통계를 불러올 수 없습니다. 잠시 후 다시 시도하세요.',sending:'점등 중…'}
   })[document.documentElement.lang];
  }
  function adopt(data){
-  if(!Number.isSafeInteger(data.count)||data.count<0||!Number.isSafeInteger(data.official)||data.official<0||!Number.isFinite(data.serverNow))throw Error('Invalid count');
-  siteCount=Math.max(siteCount,data.count);officialFromServer=data.official;clockOffset=data.serverNow-Date.now();
-  if(/^[A-F0-9]{12}$/.test(data.receipt||'')){id=data.receipt;requestId=id;stored=save(key,id)}
-  online=true;apiError=false;
+  if(!Number.isSafeInteger(data?.progress)||data.progress<0||data.progress>goal||!Number.isFinite(data.serverNow))throw Error('Invalid count');
+  progress=Math.max(progress,data.progress);
+  clockOffset=data.serverNow-Date.now();
+  if(/^[A-F0-9]{12}$/.test(data.receipt||'')){
+   id=data.receipt;stored=save(key,id);
+  }
+  online=true;apiError=false
  }
  async function sync(){
-  if(!liveApi||syncing||pending)return;
-  syncing=true;try{const r=await fetch(liveApi,{cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(5000)});if(!r.ok)throw Error('Count unavailable');adopt(await r.json())}
-  catch{online=false;apiError=true}
+  if(!api?.ready||syncing||pending)return;
+  syncing=true;
+  try{adopt(await api.status())}catch{online=false;apiError=true}
   finally{syncing=false;render()}
  }
  function stats(){
   const now=Date.now()+clockOffset,early=now<start,over=now>=end;
-  const confirmed=early?0:siteCount;
-  const assisted=Math.min(Math.max(0,goal-confirmed),Math.max(0,liveApi?officialFromServer:schedule.at(now)));
-  const total=Math.min(goal,confirmed+assisted+(cfg.preview&&id?1:0));
-  return {total,confirmed,assisted,phase:early?'later':over?'past':'live',reached:targets.filter(n=>total>=n).length};
+  const total=early?0:progress;
+  return {total,phase:early?'later':over?'past':'live',reached:targets.filter(n=>total>=n).length};
  }
  function closeShow(){clearTimeout(timer);layer?.remove();layer=null}
  function shower(preview,i){
@@ -342,11 +334,8 @@ window.setupLights=({start,end,cfg,dialog,open,message,fill,getWords})=>{
   const w={...getWords(),...locales[document.documentElement.lang]},reached=stats().reached;
   let rows='';
   if(i==null){
-   const max=window.lightPlan?.maxStep;
-   const step=domLang==='en'?(max===1?'1 light':'1–'+max+' lights'):max===1?'1':'1'+(domLang==='ko'?'~':' 至 ')+max;
-   const daily=schedule.timeline.length?'<p>'+w.daily.replace('{step}',step)+'</p>':'';
-   rows='<p>'+w.how+'</p>'+daily+'<p>'+w.ruleRain+'</p>';
-   if(window.lightUpdate?.asOf&&Number.isFinite(Date.parse(window.lightUpdate.asOf)))rows+='<p>'+w.sync+' · '+new Date(window.lightUpdate.asOf).toISOString().slice(0,16).replace('T',' ')+' UTC</p>';
+   rows='<p>'+w.how+'</p><p>'+w.ruleRain+'</p>';
+
   }else{
    rows='<h3>'+w.group+' · '+fmt(targets[i])+'　'+(i<reached?w.unlock:w.locked)+'</h3><p>'+(i<reached?w.wait:w.notYet.replace('{n}',fmt(targets[i])))+'</p><p>'+w.ruleRain+'</p>';
   }
@@ -368,18 +357,16 @@ window.setupLights=({start,end,cfg,dialog,open,message,fill,getWords})=>{
   const w={...getWords(),...locales[document.documentElement.lang]},s=stats(),n=s.reached;
   current=s.total;phase=s.phase;domLang=document.documentElement.lang;
   year.classList.toggle('isOn',!!id||current===goal);
-  button.disabled=!id&&(pending||(!liveApi&&current===goal)||!cfg.preview&&phase!=='live'||(liveApi&&!online&&!apiError));
+  button.disabled=!id&&(!api?.ready||pending||syncing&&!online||(!apiError&&phase!=='live'));
   year.disabled=button.disabled;
   year.setAttribute('aria-label',id?({'zh-CN':'重播点亮特效','zh-Hant':'重播點亮特效',en:'Replay glow',ko:'점등 효과 다시 보기'})[domLang]:w.once);
-  button.textContent=id?w.mine:pending?apiText().sending:liveApi&&!online?apiText()[apiError?'error':'loading']:(!liveApi&&current===goal)?w.full:button.disabled?w[phase]:w.once;
+  button.textContent=id?w.mine:pending?apiText().sending:!online?apiText()[apiError?'error':'loading']:button.disabled?w[phase]:w.once;
   const counter=$('#lampCount'),was=counter.textContent;
   counter.textContent=fmt(current);
   if(was&&was!==counter.textContent&&!reduced()){
     counter.animate([{color:'#fffbe0',textShadow:'0 0 18px #ffb728'},{color:'#ffdf79',textShadow:'none'}],{duration:1100});
   }
   $('#lampGoal').textContent='/ '+fmt(goal)+' '+w.unit;
-  const labels=apiText();
-  $('#lampBreakdown').textContent=liveApi&&!online?labels[apiError?'error':'loading']:labels.players+' '+fmt(s.confirmed)+(labels.times?' '+labels.times:'')+' · '+labels.assist+' '+fmt(s.assisted)+(labels.lights?' '+labels.lights:'');
 
   $('#lampBar').setAttribute('aria-valuemax',goal);$('#lampBar').setAttribute('aria-valuenow',current);
 
@@ -405,42 +392,29 @@ window.setupLights=({start,end,cfg,dialog,open,message,fill,getWords})=>{
  }
  year.onclick=()=>{if(!id)button.click();else pulse()};
  button.onclick=async()=>{
-   if(liveApi){
-    if(id){receipt();return}
-    if(pending||stats().phase!=='live')return;
-    if(!online){await sync();if(!online)return}
-    if(!requestId){const bytes=crypto.getRandomValues(new Uint8Array(6));requestId=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();save(key,requestId)}
-    pending=true;render();
-    try{
-     const r=await fetch(liveApi,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({receipt:requestId}),signal:AbortSignal.timeout(7000)});
-     if(!r.ok)throw Error('Registration failed');
-     adopt(await r.json());
-     if(!id)throw Error('Missing persisted receipt');
-    }catch{apiError=true;online=false}
-    finally{pending=false;render()}
-    if(id){pulse();receipt()}
-    return;
-   }
-   id=loadId()||id;
-   if(id){render();receipt();return}
-   refresh();if(button.disabled)return;
-   const bytes=crypto.getRandomValues(new Uint8Array(6));
-   id=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-   stored=save(key,id);render();
-   if(reduced()){receipt();return}
-   pulse();
-   setTimeout(()=>{year.classList.remove('shineNow');if(!dialog.open&&!layer&&button.getBoundingClientRect().bottom>0&&button.getBoundingClientRect().top<innerHeight)receipt()},2350)
+   if(id){receipt();return}
+   if(pending||!api?.ready)return;
+   if(!online){await sync();if(!online)return}
+   if(id){receipt();return}
+   if(stats().phase!=='live')return;
+   pending=true;render();
+   try{
+    adopt(await api.light());
+    if(!id)throw Error('Missing persisted receipt');
+   }catch{apiError=true;online=false}
+   finally{pending=false;render()}
+   if(id){pulse();receipt()}
  };
  $('#rainLevels').onclick=e=>{const el=e.target.closest('[data-rain]');if(el)details(+el.dataset.rain)};
  $('#lightRules').onclick=()=>details();
  $('#rainDemo').onclick=()=>shower(true,0);
- addEventListener('storage',e=>{if(e.key===key&&loadId()){if(liveApi){requestId=loadId();sync()}else{id=loadId();render()}}});
- addEventListener('pageshow',()=>{refresh();sync()});
+ addEventListener('storage',e=>{if(e.key===key)sync()});
+ addEventListener('pageshow',e=>{refresh();if(e.persisted)sync()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();sync()}});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeShow()});
  dialog.addEventListener('close',()=>{if(!cfg.preview&&stats().reached>mark)render()});
 
- if(liveApi){queueMicrotask(sync);setInterval(()=>{if(!document.hidden)sync()},10000)}
+ if(api?.ready){queueMicrotask(sync);setInterval(()=>{if(!document.hidden)sync()},10000)}
  return {render,refresh};
 };
 })();
